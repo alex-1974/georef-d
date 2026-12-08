@@ -1,0 +1,9 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/tmp/georef-compiler-independent-review/bin/dmd-2.111.0-base-debug-Affine"]
+core.exception.AssertError@/tmp/georef-compiler-independent-review/consumer.d(35): composed matrix oracle
+----------------
+??:? _d_assert_msg [0x59a2aa2c207c]
+??:? pure nothrow @nogc @safe void consumer.affineCases!(float).affineCases() [0x59a2aa2841e6]
+??:? _Dmain [0x59a2aa258a08]
+
+exit_code: 1

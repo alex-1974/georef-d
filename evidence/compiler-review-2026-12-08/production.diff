@@ -1,0 +1,83 @@
+diff --git a/source/georef/core/geometry.d b/source/georef/core/geometry.d
+index c1020ae..4926c8b 100644
+--- a/source/georef/core/geometry.d
++++ b/source/georef/core/geometry.d
+@@ -44,21 +44,27 @@ if (isSpace!Space && Dimension == spaceDimension!Space)
+ /// Returns whether `T` is a coordinate vector type from this package.
+ template isCoordinateVector(T)
+ {
+-    enum bool isCoordinateVector = __traits(compiles, {
++    static if (__traits(compiles, {
+         alias space = T.SpaceType;
+         alias value = T.ValueType;
+         enum dimension = T.dimension;
+         enum marker = T.isCoordinateVectorType;
+-    }) && T.isCoordinateVectorType;
++    }))
++        enum bool isCoordinateVector = T.isCoordinateVectorType;
++    else
++        enum bool isCoordinateVector = false;
+ }
+ 
+ /// Returns whether `T` is a coordinate bounds type from this package.
+ template isCoordinateBounds(T)
+ {
+-    enum bool isCoordinateBounds = __traits(compiles, {
++    static if (__traits(compiles, {
+         alias space = T.SpaceType;
+         alias value = T.ValueType;
+         enum dimension = T.dimension;
+         enum marker = T.isCoordinateBoundsType;
+-    }) && T.isCoordinateBoundsType;
++    }))
++        enum bool isCoordinateBounds = T.isCoordinateBoundsType;
++    else
++        enum bool isCoordinateBounds = false;
+ }
+diff --git a/source/georef/core/transform.d b/source/georef/core/transform.d
+index 3ec51a9..59221a2 100644
+--- a/source/georef/core/transform.d
++++ b/source/georef/core/transform.d
+@@ -98,8 +98,8 @@ if (isTransform!First && isTransform!Second
+     First first;
+     Second second;
+ 
++    /// Apply both steps. Attributes are inferred from the concrete operations.
+     auto forward(Value)(Value value) const
+-        @nogc
+     {
+         return second.forward(first.forward(value));
+     }
+@@ -206,9 +206,12 @@ auto composeAffine(Source, Middle, Target, T, size_t Dimension)(
+     foreach (row; 0 .. Dimension)
+     {
+         foreach (column; 0 .. Dimension)
++        {
++            result.matrix[row][column] = 0;
+             foreach (inner; 0 .. Dimension)
+                 result.matrix[row][column] += second.matrix[row][inner]
+                     * first.matrix[inner][column];
++        }
+         result.offset[row] = second.offset[row];
+         foreach (inner; 0 .. Dimension)
+             result.offset[row] += second.matrix[row][inner] * first.offset[inner];
+diff --git a/source/georef/runtime/transform.d b/source/georef/runtime/transform.d
+index 0fe80ad..3b964ef 100644
+--- a/source/georef/runtime/transform.d
++++ b/source/georef/runtime/transform.d
+@@ -95,6 +95,7 @@ struct DynamicAffineTransform
+         if (!isValid) return false;
+         double[] a = matrix.dup;
+         double[] inv = new double[](dimension * dimension);
++        inv[] = 0;
+         foreach (i; 0 .. dimension) inv[i * dimension + i] = 1;
+         foreach (column; 0 .. dimension)
+         {
+@@ -134,6 +135,7 @@ struct DynamicAffineTransform
+         inverse.dimension = dimension;
+         inverse.matrix = inv;
+         inverse.offset.length = dimension;
++        inverse.offset[] = 0;
+         inverse.cost = cost;
+         inverse.uncertainty = uncertainty;
+         foreach (row; 0 .. dimension)

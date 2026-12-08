@@ -52,11 +52,9 @@ existing release benchmark harness. The benchmark is a release-build smoke check
 this rollout makes no performance comparison or qualification claim. `--fast`
 omits examples and benchmarks.
 
-This checkout starts at main e12aa193e9661ae95eb841708535d2b6a1cfb233 because
-there is no remote develop branch. The topic is intended for a separately managed
-develop integration branch, not direct main integration. A develop integration branch will be created at that unchanged main revision
-if still absent; this does not change the default branch, protections, main,
-tags or releases.
+This checkout starts at main e12aa193e9661ae95eb841708535d2b6a1cfb233 before a remote develop branch existed. The new develop integration branch
+starts at that unchanged revision. Default branch, protections, main, tags and
+releases remain unchanged.
 
 
 ## CI tiers and evidence
@@ -89,3 +87,6 @@ remote/platform gaps are recorded below.
 All six exact compiler versions passed the final local recipe (48 substantive stage outcomes, plus toolchain identity and dependency resolution). Final receipts are in `evidence/compiler-matrix/2026-12-08-qualified/`. Earlier failed attempts are historical diagnostics, not acceptance receipts. Hosted checks on the committed head remain to be evaluated.
 
 Executing the existing contracts exposed invalid compile-time fixtures, eager missing-marker lookup, NaN-initialized affine accumulators and runtime inverse buffers, and an unconditional pipeline @nogc promise that rejected ordinary callbacks. The fixtures now express their intended type/CTFE contracts; arithmetic buffers start at zero and the pipeline infers attributes from concrete steps. Independent shear/inverse expected values and an affine @nogc canary exercise the corrections.
+
+
+Independent bounded review of production head d0fe422c2b6fa26f10aa59f4a5149606c18d36a8 found no actionable issue in the four corrected areas. Separate Fraction-based 2D expected values, trait and attribute probes pass on floor DMD/latest LDC in debug and checked optimization; base sensitivity controls reproduce the defects. The original report, sources and command receipts are retained in evidence/compiler-review-2026-12-08/; scope excludes general matrix conditioning, portability and release approval.

@@ -1,0 +1,13 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/home/alexander/dlang/dmd-2.111.0/linux/bin64/dmd", "-I/tmp/georef-compiler-independent-review/head/source", "-I/tmp/georef-compiler-independent-review", "-of=/tmp/georef-compiler-independent-review/bin/dmd-2.111.0-head-optimized-Affine-Ctfe-Dynamic-Markers-Pipeline", "-O", "-inline", "-version=Affine", "-version=Ctfe", "-version=Dynamic", "-version=Markers", "-version=Pipeline", "/tmp/georef-compiler-independent-review/consumer.d", "/tmp/georef-compiler-independent-review/fixtures.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/coordinate.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/geometry.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/space.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/transform.d", "/tmp/georef-compiler-independent-review/head/source/georef/package.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/coordinate.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/graph.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/model.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/result.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/space.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/transform.d"]
+/tmp/georef-compiler-independent-review/consumer.d(35): Error: found `roduct` when expecting `)`
+            assert(combined.matrix[r] == components!T(c.p)roduct[r],"composed matrix oracle");
+                                                          ^
+/tmp/georef-compiler-independent-review/consumer.d(35): Error: found `)` when expecting `;` following expression
+            assert(combined.matrix[r] == components!T(c.p)roduct[r],"composed matrix oracle");
+                                                                                            ^
+/tmp/georef-compiler-independent-review/consumer.d(35): Error: found `)` instead of statement
+            assert(combined.matrix[r] == components!T(c.p)roduct[r],"composed matrix oracle");
+                                                                                            ^
+
+exit_code: 1

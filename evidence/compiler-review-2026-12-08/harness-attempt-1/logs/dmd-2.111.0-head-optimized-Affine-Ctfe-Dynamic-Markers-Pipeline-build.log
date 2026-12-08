@@ -1,0 +1,65 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/home/alexander/dlang/dmd-2.111.0/linux/bin64/dmd", "-I/tmp/georef-compiler-independent-review/head/source", "-I/tmp/georef-compiler-independent-review", "-of=/tmp/georef-compiler-independent-review/bin/dmd-2.111.0-head-optimized-Affine-Ctfe-Dynamic-Markers-Pipeline", "-O", "-inline", "-version=Affine", "-version=Ctfe", "-version=Dynamic", "-version=Markers", "-version=Pipeline", "/tmp/georef-compiler-independent-review/consumer.d", "/tmp/georef-compiler-independent-review/fixtures.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/coordinate.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/geometry.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/space.d", "/tmp/georef-compiler-independent-review/head/source/georef/core/transform.d", "/tmp/georef-compiler-independent-review/head/source/georef/package.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/coordinate.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/graph.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/model.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/result.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/space.d", "/tmp/georef-compiler-independent-review/head/source/georef/runtime/transform.d"]
+/tmp/georef-compiler-independent-review/consumer.d(29): Error: cannot cast expression `c.a` of type `double[2][2]` to `float[2][2]` because of different sizes
+        auto first=AffineTransform!(A,B,T,2)(cast(T[2][2])c.a,cast(T[2])c.u);
+                                                          ^
+/tmp/georef-compiler-independent-review/consumer.d(29): Error: cannot cast expression `c.u` of type `double[2]` to `float[2]` because of different sizes
+        auto first=AffineTransform!(A,B,T,2)(cast(T[2][2])c.a,cast(T[2])c.u);
+                                                                        ^
+/tmp/georef-compiler-independent-review/consumer.d(30): Error: cannot cast expression `c.b` of type `double[2][2]` to `float[2][2]` because of different sizes
+        auto second=AffineTransform!(B,C,T,2)(cast(T[2][2])c.b,cast(T[2])c.v);
+                                                           ^
+/tmp/georef-compiler-independent-review/consumer.d(30): Error: cannot cast expression `c.v` of type `double[2]` to `float[2]` because of different sizes
+        auto second=AffineTransform!(B,C,T,2)(cast(T[2][2])c.b,cast(T[2])c.v);
+                                                                         ^
+/tmp/georef-compiler-independent-review/consumer.d(33): Error: cannot cast expression `c.product[cast(ulong)r]` of type `double[2]` to `float[2]` because of different sizes
+            assert(combined.matrix[r] == cast(T[2])c.product[r],"composed matrix oracle");
+                                                            ^
+/tmp/georef-compiler-independent-review/consumer.d(36): Error: cannot cast expression `c.p` of type `double[2]` to `float[2]` because of different sizes
+        auto p=Coordinate!(A,T)(cast(T[2])c.p);
+                                          ^
+/tmp/georef-compiler-independent-review/consumer.d(37): Error: cannot cast expression `c.ap` of type `double[2]` to `float[2]` because of different sizes
+        assert(first.forward(p).values == cast(T[2])c.ap);
+                                                    ^
+/tmp/georef-compiler-independent-review/consumer.d(38): Error: cannot cast expression `c.bp` of type `double[2]` to `float[2]` because of different sizes
+        assert(combined.forward(p).values == cast(T[2])c.bp,"composed forward oracle");
+                                                       ^
+/tmp/georef-compiler-independent-review/consumer.d(39): Error: cannot cast expression `c.bp` of type `double[2]` to `float[2]` because of different sizes
+        assert(compose(first,second).forward(p).values == cast(T[2])c.bp);
+                                                                    ^
+/tmp/georef-compiler-independent-review/consumer.d(182): Error: template instance `consumer.affineCases!float` error instantiating
+    version(Affine) { affineCases!float(); affineCases!double(); affineCases!real(); writeln("PASS affine: 64 independent 2D oracles x float/double/real, identities/zero"); }
+                      ^
+/tmp/georef-compiler-independent-review/consumer.d(29): Error: cannot cast expression `c.a` of type `double[2][2]` to `real[2][2]` because of different sizes
+        auto first=AffineTransform!(A,B,T,2)(cast(T[2][2])c.a,cast(T[2])c.u);
+                                                          ^
+/tmp/georef-compiler-independent-review/consumer.d(29): Error: cannot cast expression `c.u` of type `double[2]` to `real[2]` because of different sizes
+        auto first=AffineTransform!(A,B,T,2)(cast(T[2][2])c.a,cast(T[2])c.u);
+                                                                        ^
+/tmp/georef-compiler-independent-review/consumer.d(30): Error: cannot cast expression `c.b` of type `double[2][2]` to `real[2][2]` because of different sizes
+        auto second=AffineTransform!(B,C,T,2)(cast(T[2][2])c.b,cast(T[2])c.v);
+                                                           ^
+/tmp/georef-compiler-independent-review/consumer.d(30): Error: cannot cast expression `c.v` of type `double[2]` to `real[2]` because of different sizes
+        auto second=AffineTransform!(B,C,T,2)(cast(T[2][2])c.b,cast(T[2])c.v);
+                                                                         ^
+/tmp/georef-compiler-independent-review/consumer.d(33): Error: cannot cast expression `c.product[cast(ulong)r]` of type `double[2]` to `real[2]` because of different sizes
+            assert(combined.matrix[r] == cast(T[2])c.product[r],"composed matrix oracle");
+                                                            ^
+/tmp/georef-compiler-independent-review/consumer.d(36): Error: cannot cast expression `c.p` of type `double[2]` to `real[2]` because of different sizes
+        auto p=Coordinate!(A,T)(cast(T[2])c.p);
+                                          ^
+/tmp/georef-compiler-independent-review/consumer.d(37): Error: cannot cast expression `c.ap` of type `double[2]` to `real[2]` because of different sizes
+        assert(first.forward(p).values == cast(T[2])c.ap);
+                                                    ^
+/tmp/georef-compiler-independent-review/consumer.d(38): Error: cannot cast expression `c.bp` of type `double[2]` to `real[2]` because of different sizes
+        assert(combined.forward(p).values == cast(T[2])c.bp,"composed forward oracle");
+                                                       ^
+/tmp/georef-compiler-independent-review/consumer.d(39): Error: cannot cast expression `c.bp` of type `double[2]` to `real[2]` because of different sizes
+        assert(compose(first,second).forward(p).values == cast(T[2])c.bp);
+                                                                    ^
+/tmp/georef-compiler-independent-review/consumer.d(182): Error: template instance `consumer.affineCases!real` error instantiating
+    version(Affine) { affineCases!float(); affineCases!double(); affineCases!real(); writeln("PASS affine: 64 independent 2D oracles x float/double/real, identities/zero"); }
+                                                                 ^
+error limit (20) reached, use `-verrors=0` to show all
+
+exit_code: 1
