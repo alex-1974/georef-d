@@ -1,6 +1,19 @@
 import georef;
 
+// The generic pipeline keeps @nogc when both concrete steps permit it.
+void affinePipelineNoGc() @nogc
+{
+    struct A { enum id="nogc-a"; enum dimension=2; }
+    struct B { enum id="nogc-b"; enum dimension=2; }
+    struct C { enum id="nogc-c"; enum dimension=2; }
+    auto first = AffineTransform!(A,B,double,2)([[2.0,1.0],[0.0,3.0]],[5.0,-3.0]);
+    auto second = AffineTransform!(B,C,double,2)([[1.0,-2.0],[4.0,1.0]],[7.0,11.0]);
+    auto point = Coordinate!(A,double)([1.0,2.0]);
+    assert(compose(first,second).forward(point).values == [10.0,50.0]);
+}
+
 void main() {
+    affinePipelineNoGc();
     alias DeclaredSpace = defineSpace!("declared",
         AxisDescriptor!"first", AxisDescriptor!"second");
     static assert(isCoordinateSpace!DeclaredSpace);
@@ -15,8 +28,6 @@ void main() {
     static assert(DeclaredBounds.init.minimum.length == 2);
     static assert(isCoordinateVector!DeclaredVector);
     static assert(isCoordinateBounds!DeclaredBounds);
-    static assert(!isCoordinateVector!Pixel);
-    static assert(!isCoordinateBounds!Pixel);
     auto vector = DeclaredVector([1.0, 2.0]);
     auto bounds = DeclaredBounds([0.0, 0.0], [10.0, 20.0]);
     assert(vector.values == [1.0, 2.0]);
@@ -41,23 +52,28 @@ void main() {
     alias Pixel = Coordinate!(PixelSpace, double);
     alias Local = Coordinate!(LocalSpace, double);
     alias World = Coordinate!(WorldSpace, double);
+    static assert(!isCoordinateVector!Pixel);
+    static assert(!isCoordinateBounds!Pixel);
 
     static assert(isCoordinateSpace!PixelSpace);
     static assert(spaceSize!PixelSpace == 2);
     static assert(isTypedCoordinate!Pixel);
-    static assert(coordinateSpaceOf!Pixel == PixelSpace);
+    static assert(is(coordinateSpaceOf!Pixel == PixelSpace));
     static assert(coordinateSize!Pixel == 2);
-    static assert(!__traits(compiles, Local(Pixel.init.values)));
+    static assert(!__traits(compiles, Local(Pixel.init)));
+    static assert(__traits(compiles, Local(Pixel.init.values)));
 
-    auto pixelToLocal = AffineTransform!(PixelSpace, LocalSpace, double, 2)(
+    enum initialPixelToLocal = AffineTransform!(PixelSpace, LocalSpace, double, 2)(
         [[2.0, 0.0], [0.0, 3.0]], [10.0, 20.0]);
-    auto localToWorld = AffineTransform!(LocalSpace, WorldSpace, double, 2)(
+    enum initialLocalToWorld = AffineTransform!(LocalSpace, WorldSpace, double, 2)(
         [[1.0, 0.0], [0.0, 1.0]], [100.0, -5.0]);
+    auto pixelToLocal = initialPixelToLocal;
+    auto localToWorld = initialLocalToWorld;
     auto nonlinear = NonLinearTransform();
     auto pixel = Pixel([1.0, 2.0]);
     static assert(isTransformation!(typeof(pixelToLocal)));
-    static assert(sourceSpaceOf!(typeof(pixelToLocal)) == PixelSpace);
-    static assert(targetSpaceOf!(typeof(pixelToLocal)) == LocalSpace);
+    static assert(is(sourceSpaceOf!(typeof(pixelToLocal)) == PixelSpace));
+    static assert(is(targetSpaceOf!(typeof(pixelToLocal)) == LocalSpace));
     static assert(transformationSize!(typeof(pixelToLocal)) == 2);
     static assert(isTransformation!NonLinearTransform);
     static assert(supportsForward!NonLinearTransform);
@@ -69,11 +85,11 @@ void main() {
     assert(pixelToLocal.tryInverse(inverse));
     auto roundTrip = inverse.forward(pixelToLocal.forward(Pixel([3.0, 4.0])));
     assert(roundTrip.values == [3.0, 4.0]);
-    assert(inverse.forward(local).values == [1.0, 2.0]);
+    assert(inverse.forward(pixelToLocal.forward(pixel)).values == [1.0, 2.0]);
     auto pipeline = compose(pixelToLocal, localToWorld);
     World world = pipeline.forward(pixel);
     assert(world.values == [112.0, 21.0]);
-    enum combined = composeAffine(pixelToLocal, localToWorld);
+    enum combined = composeAffine(initialPixelToLocal, initialLocalToWorld);
     static assert(combined.matrix[0][0] == 2.0);
     static assert(combined.matrix[1][1] == 3.0);
     static assert(combined.offset[0] == 110.0);
@@ -110,6 +126,16 @@ void main() {
     auto runtimeInverse = runtimeTransform;
     assert(runtimeTransform.tryInverse(runtimeInverse));
     assert(runtimeInverse.forward(runtimeResult).values == [1.0, 2.0, 3.0]);
+    auto shear = DynamicAffineTransform("runtime-sensor","runtime-world",2,
+        [2.0,1.0,1.0,1.0],[5.0,-3.0]);
+    DynamicAffineTransform shearInverse;
+    assert(shear.tryInverse(shearInverse));
+    assert(shearInverse.matrix == [1.0,-1.0,-1.0,2.0]);
+    assert(shearInverse.offset == [-8.0,11.0]);
+    auto shearInput = DynamicCoordinate("runtime-sensor",[4.0,-2.0]);
+    auto sheared = shear.forward(shearInput);
+    assert(sheared.values == [11.0,-1.0]);
+    assert(shearInverse.forward(sheared).values == [4.0,-2.0]);
     auto path = graph.findPath("runtime-sensor", "runtime-world");
     assert(path.spaces == ["runtime-sensor", "runtime-world"]);
     assert(path.transformIndices.length == 1);
@@ -144,7 +170,8 @@ void main() {
     assert(customGraph.addSpace(detour));
     auto invalidEdge = DynamicTransform("detour", "runtime-world", 2, 1.0,
         (const ref DynamicCoordinate value) {
-            return TransformResult(value, TransformError.none);
+            return TransformResult(DynamicCoordinate(value.spaceId,value.values.dup),
+                TransformError.none);
         });
     assert(!customGraph.addTransform(invalidEdge));
 

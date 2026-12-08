@@ -1,0 +1,22 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/tmp/georef-compiler-independent-review/bin/ldc-1.43.0-base-debug-Dynamic"]
+core.exception.AssertError@/tmp/georef-compiler-independent-review/consumer.d(22): inverse oracle mismatch
+----------------
+??:? [0x5a75bf3530ce]
+??:? [0x5a75bf352d52]
+??:? [0x5a75bf374e8e]
+??:? [0x5a75bf3597ac]
+??:? [0x5a75bf34f8a3]
+??:? [0x5a75bf303a5a]
+??:? [0x5a75bf304070]
+??:? [0x5a75bf305288]
+??:? [0x5a75bf3594cc]
+??:? [0x5a75bf3593d1]
+??:? [0x5a75bf35923c]
+??:? [0x5a75bf305371]
+??:? [0x7fdc7962a640]
+??:? __libc_start_main [0x7fdc7962a757]
+??:? [0x5a75bf301ec4]
+numeric mismatch actual=nan expected=0.25 scaled error=nan
+
+exit_code: 1

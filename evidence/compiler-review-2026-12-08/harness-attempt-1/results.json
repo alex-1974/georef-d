@@ -1,0 +1,146 @@
+[
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "head",
+    "mode": "debug",
+    "features": [
+      "Affine",
+      "Ctfe",
+      "Dynamic",
+      "Markers",
+      "Pipeline"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "head",
+    "mode": "optimized",
+    "features": [
+      "Affine",
+      "Ctfe",
+      "Dynamic",
+      "Markers",
+      "Pipeline"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Affine"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Ctfe"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Dynamic"
+    ],
+    "compile_exit": 0,
+    "run_exit": 1
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Markers"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Pipeline"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "head",
+    "mode": "debug",
+    "features": [
+      "Affine",
+      "Ctfe",
+      "Dynamic",
+      "Markers",
+      "Pipeline"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "head",
+    "mode": "optimized",
+    "features": [
+      "Affine",
+      "Ctfe",
+      "Dynamic",
+      "Markers",
+      "Pipeline"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Affine"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Ctfe"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Dynamic"
+    ],
+    "compile_exit": 0,
+    "run_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Markers"
+    ],
+    "compile_exit": 1
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "revision": "base",
+    "mode": "debug",
+    "features": [
+      "Pipeline"
+    ],
+    "compile_exit": 1
+  }
+]

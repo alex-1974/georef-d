@@ -44,21 +44,27 @@ if (isSpace!Space && Dimension == spaceDimension!Space)
 /// Returns whether `T` is a coordinate vector type from this package.
 template isCoordinateVector(T)
 {
-    enum bool isCoordinateVector = __traits(compiles, {
+    static if (__traits(compiles, {
         alias space = T.SpaceType;
         alias value = T.ValueType;
         enum dimension = T.dimension;
         enum marker = T.isCoordinateVectorType;
-    }) && T.isCoordinateVectorType;
+    }))
+        enum bool isCoordinateVector = T.isCoordinateVectorType;
+    else
+        enum bool isCoordinateVector = false;
 }
 
 /// Returns whether `T` is a coordinate bounds type from this package.
 template isCoordinateBounds(T)
 {
-    enum bool isCoordinateBounds = __traits(compiles, {
+    static if (__traits(compiles, {
         alias space = T.SpaceType;
         alias value = T.ValueType;
         enum dimension = T.dimension;
         enum marker = T.isCoordinateBoundsType;
-    }) && T.isCoordinateBoundsType;
+    }))
+        enum bool isCoordinateBounds = T.isCoordinateBoundsType;
+    else
+        enum bool isCoordinateBounds = false;
 }

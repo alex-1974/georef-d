@@ -1,0 +1,27 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "run", "--root=benchmarks", "--build=release", "--compiler=/home/alexander/.local/bin/ldc-1.41.0", "--force", "--verbose"]
+Note: Failed to determine version of package georef-d-benchmarks at .. Assuming ~master.
+  Version selection for dependency georef-d (georef-d) of georef-d-benchmarks is missing.
+  Adding local georef-d in /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+  Found dependency georef-d @..
+Generating using build
+Configuring dependent georef-d-benchmarks, deps:"georef-d"
+  Configuring dependent georef-d, deps:
+    Starting Performing "release" build using /home/alexander/.local/bin/ldc-1.41.0 for x86_64.
+    Building georef-d 0.1.0: building configuration [library]
+/home/alexander/.local/bin/ldc-1.41.0 -release -enable-inlining -Hkeep-all-bodies -O3 -w -d-version=Have_georef_d -Isource/ source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -lib -oq -cleanup-obj -of/home/alexander/.dub/cache/georef-d/0.1.0/build/library-release-VHbWwDkqFTy6NvsjUQrIqQ/libgeoref-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/library-release-VHbWwDkqFTy6NvsjUQrIqQ/libgeoref-d.a to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+    Building georef-d-benchmarks ~master: building configuration [application]
+/home/alexander/.local/bin/ldc-1.41.0 -release -enable-inlining -Hkeep-all-bodies -O3 -w -d-version=Have_georef_d_benchmarks -d-version=Have_georef_d -Ibenchmarks/source/ -Isource/ benchmarks/source/app.d -c -of/home/alexander/.dub/cache/georef-d-benchmarks/~master/build/application-release-n_ngRzUzbYWpihhoJnQ-pQ/georef-d-benchmarks.o -vcolumns
+     Linking georef-d-benchmarks
+/home/alexander/.local/bin/ldc-1.41.0 -of/home/alexander/.dub/cache/georef-d-benchmarks/~master/build/application-release-n_ngRzUzbYWpihhoJnQ-pQ/georef-d-benchmarks /home/alexander/.dub/cache/georef-d-benchmarks/~master/build/application-release-n_ngRzUzbYWpihhoJnQ-pQ/georef-d-benchmarks.o ../../../.dub/cache/georef-d/0.1.0/build/library-release-VHbWwDkqFTy6NvsjUQrIqQ/libgeoref-d.a -L--no-as-needed
+Copying target from /home/alexander/.dub/cache/georef-d-benchmarks/~master/build/application-release-n_ngRzUzbYWpihhoJnQ-pQ/georef-d-benchmarks to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/benchmarks
+     Running benchmarks/georef-d-benchmarks 
+static pipeline             0.000 ms
+CTFE affine                 0.000 ms
+runtime direct             56.000 ms
+runtime affine into        19.000 ms
+runtime graph            1031.000 ms
+prepared graph path        81.000 ms
+
+exit_code: 0

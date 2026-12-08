@@ -1,0 +1,21 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "run", "--root=tests/consumer", "--compiler=/home/alexander/.local/bin/dmd-2.112.1", "--force", "--verbose"]
+Note: Failed to determine version of package georef-d-consumer-smoke at .. Assuming ~master.
+  Version selection for dependency georef-d (georef-d) of georef-d-consumer-smoke is missing.
+  Adding local georef-d in /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+  Found dependency georef-d @../..
+Generating using build
+Configuring dependent georef-d-consumer-smoke, deps:"georef-d"
+  Configuring dependent georef-d, deps:
+    Starting Performing "debug" build using /home/alexander/.local/bin/dmd-2.112.1 for x86_64.
+    Building georef-d 0.1.0: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -w -version=Have_georef_d -Isource/ source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -lib -of/home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-kyZNtsjxEZ-SHG6-jH8taw/libgeoref-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-kyZNtsjxEZ-SHG6-jH8taw/libgeoref-d.a to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+    Building georef-d-consumer-smoke ~master: building configuration [application]
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -w -version=Have_georef_d_consumer_smoke -version=Have_georef_d -Itests/consumer/source/ -Isource/ tests/consumer/source/app.d -c -of/home/alexander/.dub/cache/georef-d-consumer-smoke/~master/build/application-debug-7j-2oxVcA0njQp_kM8l4eg/georef-d-consumer-smoke.o -vcolumns
+     Linking georef-d-consumer-smoke
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.112.1 -of/home/alexander/.dub/cache/georef-d-consumer-smoke/~master/build/application-debug-7j-2oxVcA0njQp_kM8l4eg/georef-d-consumer-smoke /home/alexander/.dub/cache/georef-d-consumer-smoke/~master/build/application-debug-7j-2oxVcA0njQp_kM8l4eg/georef-d-consumer-smoke.o ../../../.dub/cache/georef-d/0.1.0/build/library-debug-kyZNtsjxEZ-SHG6-jH8taw/libgeoref-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/georef-d-consumer-smoke/~master/build/application-debug-7j-2oxVcA0njQp_kM8l4eg/georef-d-consumer-smoke to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/tests/consumer
+     Running tests/consumer/georef-d-consumer-smoke 
+
+exit_code: 0

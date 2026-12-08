@@ -1,0 +1,21 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "run", "--root=tests", "--compiler=/home/alexander/.local/bin/ldc-1.41.0", "--force", "--verbose"]
+Note: Failed to determine version of package georef-d-tests at .. Assuming ~master.
+  Version selection for dependency georef-d (georef-d) of georef-d-tests is missing.
+  Adding local georef-d in /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+  Found dependency georef-d @..
+Generating using build
+Configuring dependent georef-d-tests, deps:"georef-d"
+  Configuring dependent georef-d, deps:
+    Starting Performing "debug" build using /home/alexander/.local/bin/ldc-1.41.0 for x86_64.
+    Building georef-d 0.1.0: building configuration [library]
+/home/alexander/.local/bin/ldc-1.41.0 -d-debug -g -w -d-version=Have_georef_d -Isource/ source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -lib -oq -cleanup-obj -of/home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-4cN97SgRBWBsEZPlIF7dbQ/libgeoref-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-4cN97SgRBWBsEZPlIF7dbQ/libgeoref-d.a to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+    Building georef-d-tests ~master: building configuration [application]
+/home/alexander/.local/bin/ldc-1.41.0 -d-debug -g -w -d-version=Have_georef_d_tests -d-version=Have_georef_d -Itests/source/ -Isource/ tests/source/app.d -c -of/home/alexander/.dub/cache/georef-d-tests/~master/build/application-debug-ouzT-uXOd3h3KMwgD4qJQA/georef-d-tests.o -vcolumns
+     Linking georef-d-tests
+/home/alexander/.local/bin/ldc-1.41.0 -of/home/alexander/.dub/cache/georef-d-tests/~master/build/application-debug-ouzT-uXOd3h3KMwgD4qJQA/georef-d-tests /home/alexander/.dub/cache/georef-d-tests/~master/build/application-debug-ouzT-uXOd3h3KMwgD4qJQA/georef-d-tests.o ../../../.dub/cache/georef-d/0.1.0/build/library-debug-4cN97SgRBWBsEZPlIF7dbQ/libgeoref-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/georef-d-tests/~master/build/application-debug-ouzT-uXOd3h3KMwgD4qJQA/georef-d-tests to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/tests
+     Running tests/georef-d-tests 
+
+exit_code: 0

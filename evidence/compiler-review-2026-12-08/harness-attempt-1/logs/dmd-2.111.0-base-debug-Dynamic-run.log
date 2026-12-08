@@ -1,0 +1,11 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/tmp/georef-compiler-independent-review/bin/dmd-2.111.0-base-debug-Dynamic"]
+core.exception.AssertError@/tmp/georef-compiler-independent-review/consumer.d(22): inverse oracle mismatch
+----------------
+??:? _d_assert_msg [0x5b59095239b4]
+??:? void consumer.close(double, double) [0x5b59094e49fb]
+??:? void consumer.dynamicCases() [0x5b59094f04cc]
+??:? _Dmain [0x5b59094f1574]
+numeric mismatch actual=nan expected=0.25 scaled error=nan
+
+exit_code: 1

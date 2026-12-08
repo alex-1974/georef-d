@@ -1,0 +1,25 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "test", "--compiler=/home/alexander/.local/bin/dmd-2.112.1", "--force", "--verbose"]
+             Generating test runner configuration 'georef-d-test-library' for 'library' (library).
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/coordinate.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/geometry.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/space.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/transform.d
+Excluding package.d file from test due to https://issues.dlang.org/show_bug.cgi?id=11847
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/coordinate.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/graph.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/model.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/result.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/space.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/transform.d
+Configuring dependent georef-d, deps:
+    Starting Performing "unittest" build using /home/alexander/.local/bin/dmd-2.112.1 for x86_64.
+    Building georef-d 0.1.0: building configuration [georef-d-test-library]
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -unittest -w -version=Have_georef_d -Isource/ -I../../../.dub/cache/georef-d/0.1.0/code/georef-d-test-library-unittest-sfSGic-Kyorx1lZywGrfUQ ../../../.dub/cache/georef-d/0.1.0/code/georef-d-test-library-unittest-sfSGic-Kyorx1lZywGrfUQ/dub_test_root.d source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -c -of/home/alexander/.dub/cache/georef-d/0.1.0/build/georef-d-test-library-unittest-IbJMO5pkhFDD1WDsHb96_w/georef-d-test-library.o -vcolumns
+     Linking georef-d-test-library
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.112.1 -of/home/alexander/.dub/cache/georef-d/0.1.0/build/georef-d-test-library-unittest-IbJMO5pkhFDD1WDsHb96_w/georef-d-test-library /home/alexander/.dub/cache/georef-d/0.1.0/build/georef-d-test-library-unittest-IbJMO5pkhFDD1WDsHb96_w/georef-d-test-library.o -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/georef-d-test-library-unittest-IbJMO5pkhFDD1WDsHb96_w/georef-d-test-library to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+     Running georef-d-test-library 
+All unit tests have been run successfully.
+
+exit_code: 0

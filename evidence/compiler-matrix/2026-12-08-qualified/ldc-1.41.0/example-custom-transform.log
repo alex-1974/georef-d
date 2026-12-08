@@ -1,0 +1,21 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "run", "--root=examples/custom-transform", "--compiler=/home/alexander/.local/bin/ldc-1.41.0", "--force", "--verbose"]
+Note: Failed to determine version of package georef-d-example-custom-transform at .. Assuming ~master.
+  Version selection for dependency georef-d (georef-d) of georef-d-example-custom-transform is missing.
+  Adding local georef-d in /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+  Found dependency georef-d @../..
+Generating using build
+Configuring dependent georef-d-example-custom-transform, deps:"georef-d"
+  Configuring dependent georef-d, deps:
+    Starting Performing "debug" build using /home/alexander/.local/bin/ldc-1.41.0 for x86_64.
+    Building georef-d 0.1.0: building configuration [library]
+/home/alexander/.local/bin/ldc-1.41.0 -d-debug -g -w -d-version=Have_georef_d -Isource/ source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -lib -oq -cleanup-obj -of/home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-4cN97SgRBWBsEZPlIF7dbQ/libgeoref-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-4cN97SgRBWBsEZPlIF7dbQ/libgeoref-d.a to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+    Building georef-d-example-custom-transform ~master: building configuration [application]
+/home/alexander/.local/bin/ldc-1.41.0 -d-debug -g -w -d-version=Have_georef_d_example_custom_transform -d-version=Have_georef_d -Iexamples/custom-transform/source/ -Isource/ examples/custom-transform/source/app.d -c -of/home/alexander/.dub/cache/georef-d-example-custom-transform/~master/build/application-debug-Rzfj5Jr7qrUC8DV1_v9a1g/georef-d-example-custom-transform.o -vcolumns
+     Linking georef-d-example-custom-transform
+/home/alexander/.local/bin/ldc-1.41.0 -of/home/alexander/.dub/cache/georef-d-example-custom-transform/~master/build/application-debug-Rzfj5Jr7qrUC8DV1_v9a1g/georef-d-example-custom-transform /home/alexander/.dub/cache/georef-d-example-custom-transform/~master/build/application-debug-Rzfj5Jr7qrUC8DV1_v9a1g/georef-d-example-custom-transform.o ../../../.dub/cache/georef-d/0.1.0/build/library-debug-4cN97SgRBWBsEZPlIF7dbQ/libgeoref-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/georef-d-example-custom-transform/~master/build/application-debug-Rzfj5Jr7qrUC8DV1_v9a1g/georef-d-example-custom-transform to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/examples/custom-transform
+     Running examples/custom-transform/georef-d-example-custom-transform 
+
+exit_code: 0

@@ -1,0 +1,82 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/home/alexander/dlang/dmd-2.111.0/linux/bin64/dmd", "-I/tmp/georef-compiler-independent-review/base/source", "-I/tmp/georef-compiler-independent-review", "-of=/tmp/georef-compiler-independent-review/bin/dmd-2.111.0-base-debug-Markers", "-version=Markers", "/tmp/georef-compiler-independent-review/consumer.d", "/tmp/georef-compiler-independent-review/fixtures.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/coordinate.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/space.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/transform.d", "/tmp/georef-compiler-independent-review/base/source/georef/package.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/coordinate.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/graph.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/model.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/result.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/space.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/transform.d"]
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(63): Error: no property `isCoordinateBoundsType` for type `georef.core.geometry.CoordinateVector!(A, double, 2LU)`
+    }) && T.isCoordinateBoundsType;
+          ^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(7):        struct `CoordinateVector` defined here
+struct CoordinateVector(Space, T, size_t Dimension = spaceDimension!Space)
+^
+/tmp/georef-compiler-independent-review/consumer.d(127): Error: template instance `georef.core.geometry.isCoordinateBounds!(CoordinateVector!(A, double, 2LU))` error instantiating
+static assert(!isCoordinateBounds!V && !isCoordinateVector!Bounds);
+               ^
+/tmp/georef-compiler-independent-review/consumer.d(127):        while evaluating: `static assert(!isCoordinateBounds!(CoordinateVector!(A, double, 2LU)) && !isCoordinateVector!Bounds)`
+static assert(!isCoordinateBounds!V && !isCoordinateVector!Bounds);
+^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(52): Error: no property `isCoordinateVectorType` for type `georef.core.coordinate.Coordinate!(A, double, 2LU)`
+    }) && T.isCoordinateVectorType;
+          ^
+/tmp/georef-compiler-independent-review/base/source/georef/core/coordinate.d(11):        struct `Coordinate` defined here
+struct Coordinate(Space, T, size_t Dimension = spaceDimension!Space)
+^
+/tmp/georef-compiler-independent-review/consumer.d(128): Error: template instance `georef.core.geometry.isCoordinateVector!(Coordinate!(A, double, 2LU))` error instantiating
+static assert(!isCoordinateVector!CA && !isCoordinateBounds!CA);
+               ^
+/tmp/georef-compiler-independent-review/consumer.d(128):        while evaluating: `static assert(!isCoordinateVector!(Coordinate!(A, double, 2LU)) && !isCoordinateBounds!CA)`
+static assert(!isCoordinateVector!CA && !isCoordinateBounds!CA);
+^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(52): Error: no property `isCoordinateVectorType` for type `consumer.MetadataOnly`
+    }) && T.isCoordinateVectorType;
+          ^
+/tmp/georef-compiler-independent-review/consumer.d(119):        struct `MetadataOnly` defined here
+struct MetadataOnly { alias SpaceType=A; alias ValueType=double; enum dimension=2; }
+^
+/tmp/georef-compiler-independent-review/consumer.d(129): Error: template instance `georef.core.geometry.isCoordinateVector!(MetadataOnly)` error instantiating
+static assert(!isCoordinateVector!MetadataOnly && !isCoordinateBounds!MetadataOnly);
+               ^
+/tmp/georef-compiler-independent-review/consumer.d(129):        while evaluating: `static assert(!isCoordinateVector!(MetadataOnly) && !isCoordinateBounds!MetadataOnly)`
+static assert(!isCoordinateVector!MetadataOnly && !isCoordinateBounds!MetadataOnly);
+^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(52): Error: no property `isCoordinateVectorType` for type `consumer.Plain`
+    }) && T.isCoordinateVectorType;
+          ^
+/tmp/georef-compiler-independent-review/consumer.d(118):        struct `Plain` defined here
+struct Plain {}
+^
+/tmp/georef-compiler-independent-review/consumer.d(130): Error: template instance `georef.core.geometry.isCoordinateVector!(Plain)` error instantiating
+static assert(!isCoordinateVector!Plain && !isCoordinateBounds!Plain);
+               ^
+/tmp/georef-compiler-independent-review/consumer.d(130):        while evaluating: `static assert(!isCoordinateVector!(Plain) && !isCoordinateBounds!Plain)`
+static assert(!isCoordinateVector!Plain && !isCoordinateBounds!Plain);
+^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(63): Error: no property `isCoordinateBoundsType` for type `consumer.Partial`
+    }) && T.isCoordinateBoundsType;
+          ^
+/tmp/georef-compiler-independent-review/consumer.d(120):        struct `Partial` defined here
+struct Partial { alias SpaceType=A; enum isCoordinateVectorType=true; }
+^
+/tmp/georef-compiler-independent-review/consumer.d(131): Error: template instance `georef.core.geometry.isCoordinateBounds!(Partial)` error instantiating
+static assert(!isCoordinateVector!Partial && !isCoordinateBounds!Partial);
+                                              ^
+/tmp/georef-compiler-independent-review/consumer.d(131):        while evaluating: `static assert(!isCoordinateVector!(Partial) && !isCoordinateBounds!(Partial))`
+static assert(!isCoordinateVector!Partial && !isCoordinateBounds!Partial);
+^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(52): Error: no property `isCoordinateVectorType` for type `int`
+    }) && T.isCoordinateVectorType;
+          ^
+/tmp/georef-compiler-independent-review/consumer.d(133): Error: template instance `georef.core.geometry.isCoordinateVector!int` error instantiating
+static assert(!isCoordinateVector!int && !isCoordinateBounds!int);
+               ^
+/tmp/georef-compiler-independent-review/consumer.d(133):        while evaluating: `static assert(!isCoordinateVector!int && !isCoordinateBounds!int)`
+static assert(!isCoordinateVector!int && !isCoordinateBounds!int);
+^
+/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d(52): Error: no property `isCoordinateVectorType` for type `void`
+    }) && T.isCoordinateVectorType;
+          ^
+/tmp/georef-compiler-independent-review/consumer.d(134): Error: template instance `georef.core.geometry.isCoordinateVector!void` error instantiating
+static assert(!isCoordinateVector!void && !isCoordinateBounds!void);
+               ^
+/tmp/georef-compiler-independent-review/consumer.d(134):        while evaluating: `static assert(!isCoordinateVector!void && !isCoordinateBounds!void)`
+static assert(!isCoordinateVector!void && !isCoordinateBounds!void);
+^
+
+exit_code: 1

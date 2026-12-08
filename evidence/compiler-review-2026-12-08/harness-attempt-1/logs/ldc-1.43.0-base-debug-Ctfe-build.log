@@ -1,0 +1,7 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/home/alexander/dlang/ldc-1.43.0/bin/ldc2", "-I/tmp/georef-compiler-independent-review/base/source", "-I/tmp/georef-compiler-independent-review", "-of=/tmp/georef-compiler-independent-review/bin/ldc-1.43.0-base-debug-Ctfe", "--d-version=Ctfe", "/tmp/georef-compiler-independent-review/consumer.d", "/tmp/georef-compiler-independent-review/fixtures.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/coordinate.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/geometry.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/space.d", "/tmp/georef-compiler-independent-review/base/source/georef/core/transform.d", "/tmp/georef-compiler-independent-review/base/source/georef/package.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/coordinate.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/graph.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/model.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/result.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/space.d", "/tmp/georef-compiler-independent-review/base/source/georef/runtime/transform.d"]
+/tmp/georef-compiler-independent-review/consumer.d(56): Error: static assert:  `[[nan, nan], [nan, nan]] == [[6, 8], [7, 13]]` is false
+static assert(combined.matrix==[[6,8],[7,13]]);
+^
+
+exit_code: 1

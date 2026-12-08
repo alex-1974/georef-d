@@ -203,3 +203,8 @@ The generated site is written to `docs/`.
 An external consumer smoke test is available in `tests/consumer`. The initial
 benchmark plan is documented in `benchmarks/`.
 
+
+## Compiler verification
+
+The [controlled compiler matrix](docs/compiler-matrix-adoption.md) documents
+explicit toolchains, fast checks, diagnostic comparisons and retained failures.

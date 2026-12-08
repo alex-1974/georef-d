@@ -1,0 +1,20 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/tmp/georef-compiler-independent-review/bin/ldc-1.43.0-base-debug-Affine"]
+core.exception.AssertError@/tmp/georef-compiler-independent-review/consumer.d(35): composed matrix oracle
+----------------
+??:? [0x5db3ed0c2b9e]
+??:? [0x5db3ed0c2822]
+??:? [0x5db3ed0e492e]
+??:? [0x5db3ed0c927c]
+??:? [0x5db3ed0bf373]
+??:? [0x5db3ed08212c]
+??:? [0x5db3ed081d38]
+??:? [0x5db3ed0c8f9c]
+??:? [0x5db3ed0c8ea1]
+??:? [0x5db3ed0c8d0c]
+??:? [0x5db3ed0842b1]
+??:? [0x7423b962a640]
+??:? __libc_start_main [0x7423b962a757]
+??:? [0x5db3ed07cec4]
+
+exit_code: 1

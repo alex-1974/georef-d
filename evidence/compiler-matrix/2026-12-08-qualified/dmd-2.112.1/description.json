@@ -1,0 +1,185 @@
+{
+	"rootPackage": "georef-d",
+	"configuration": "library",
+	"buildType": "debug",
+	"compiler": "dmd",
+	"architecture": [
+		"x86_64"
+	],
+	"platform": [
+		"linux",
+		"posix"
+	],
+	"packages": [
+		{
+			"path": "/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/",
+			"name": "georef-d",
+			"version": "0.1.0",
+			"description": "Generic coordinate-space and reference-transformation infrastructure for D",
+			"homepage": "https://github.com/alex-1974/georef-d",
+			"authors": [
+				"Alexander Bernardi"
+			],
+			"copyright": "",
+			"license": "MIT",
+			"dependencies": [],
+			"active": true,
+			"configuration": "library",
+			"targetType": "library",
+			"targetPath": "",
+			"targetName": "georef-d",
+			"targetFileName": "libgeoref-d.a",
+			"workingDirectory": "",
+			"mainSourceFile": "",
+			"dflags": [],
+			"lflags": [],
+			"libs": [],
+			"injectSourceFiles": [],
+			"copyFiles": [],
+			"extraDependencyFiles": [],
+			"versions": [],
+			"debugVersions": [],
+			"importPaths": [
+				"source/"
+			],
+			"cImportPaths": [],
+			"stringImportPaths": [],
+			"preGenerateCommands": [],
+			"postGenerateCommands": [],
+			"preBuildCommands": [],
+			"postBuildCommands": [],
+			"preRunCommands": [],
+			"postRunCommands": [],
+			"environments": {},
+			"buildEnvironments": {},
+			"runEnvironments": {},
+			"preGenerateEnvironments": {},
+			"postGenerateEnvironments": {},
+			"preBuildEnvironments": {},
+			"postBuildEnvironments": {},
+			"preRunEnvironments": {},
+			"postRunEnvironments": {},
+			"buildRequirements": [],
+			"options": [],
+			"files": [
+				{
+					"role": "source",
+					"path": "source/georef/core/coordinate.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/core/geometry.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/core/space.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/core/transform.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/package.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/runtime/coordinate.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/runtime/graph.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/runtime/model.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/runtime/result.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/runtime/space.d"
+				},
+				{
+					"role": "source",
+					"path": "source/georef/runtime/transform.d"
+				}
+			]
+		}
+	],
+	"targets": [
+		{
+			"rootPackage": "georef-d",
+			"packages": [
+				"georef-d"
+			],
+			"rootConfiguration": "library",
+			"buildSettings": {
+				"targetType": 6,
+				"targetPath": "/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers",
+				"targetName": "georef-d",
+				"workingDirectory": "",
+				"mainSourceFile": "",
+				"dflags": [],
+				"lflags": [],
+				"libs": [],
+				"linkerFiles": [],
+				"sourceFiles": [
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/coordinate.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/geometry.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/space.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/core/transform.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/package.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/coordinate.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/graph.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/model.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/result.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/space.d",
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/georef/runtime/transform.d"
+				],
+				"injectSourceFiles": [],
+				"copyFiles": [],
+				"extraDependencyFiles": [],
+				"versions": [
+					"Have_georef_d"
+				],
+				"debugVersions": [],
+				"versionFilters": [],
+				"debugVersionFilters": [],
+				"importPaths": [
+					"/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/source/"
+				],
+				"cImportPaths": [],
+				"stringImportPaths": [],
+				"importFiles": [],
+				"stringImportFiles": [],
+				"preGenerateCommands": [],
+				"postGenerateCommands": [],
+				"preBuildCommands": [],
+				"postBuildCommands": [],
+				"preRunCommands": [],
+				"postRunCommands": [],
+				"environments": {},
+				"buildEnvironments": {},
+				"runEnvironments": {},
+				"preGenerateEnvironments": {},
+				"postGenerateEnvironments": {},
+				"preBuildEnvironments": {},
+				"postBuildEnvironments": {},
+				"preRunEnvironments": {},
+				"postRunEnvironments": {},
+				"requirements": [],
+				"options": [
+					"debugMode",
+					"debugInfo",
+					"warningsAsErrors"
+				]
+			},
+			"cacheArtifactPath": "/home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-kyZNtsjxEZ-SHG6-jH8taw/libgeoref-d.a",
+			"dependencies": [],
+			"linkDependencies": []
+		}
+	]
+}

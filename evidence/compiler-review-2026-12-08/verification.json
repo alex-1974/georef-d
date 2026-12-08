@@ -1,0 +1,21 @@
+{
+  "head": "d0fe422c2b6fa26f10aa59f4a5149606c18d36a8",
+  "branch": "codex/controlled-compilers",
+  "status_after": "?? evidence/compiler-matrix/2026-12-08-final/\n?? evidence/compiler-matrix/2026-12-08-fixed/\n?? evidence/compiler-matrix/2026-12-08-source-fixed/\n?? evidence/compiler-matrix/2026-12-08-verified/\n?? evidence/compiler-matrix/2026-12-08/\n",
+  "status_preserved": true,
+  "tracked_source_clean": true,
+  "exported_source_hashes_verified": true,
+  "head_builds_passed": 4,
+  "base_expected_failures": 10,
+  "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.44",
+  "compilers": {
+    "dmd-2.111.0": {
+      "path": "/home/alexander/dlang/dmd-2.111.0/linux/bin64/dmd",
+      "sha256": "2a0276edee0c889f0eb819d1e5fdae42094ebaca4c9d533f8227359cfcc4e5a0"
+    },
+    "ldc-1.43.0": {
+      "path": "/home/alexander/dlang/ldc-1.43.0/bin/ldc2",
+      "sha256": "06e4bb5bb6abe26a0201e6b112beb19810a13947c7389ebb41493c45bafe9604"
+    }
+  }
+}

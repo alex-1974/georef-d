@@ -1,0 +1,33 @@
+{
+  "base": "e12aa193e9661ae95eb841708535d2b6a1cfb233",
+  "head": "d0fe422c2b6fa26f10aa59f4a5149606c18d36a8",
+  "branch": "codex/controlled-compilers",
+  "status_before": "?? evidence/compiler-matrix/2026-12-08-final/\n?? evidence/compiler-matrix/2026-12-08-fixed/\n?? evidence/compiler-matrix/2026-12-08-source-fixed/\n?? evidence/compiler-matrix/2026-12-08-verified/\n?? evidence/compiler-matrix/2026-12-08/\n",
+  "platform": "Linux xps-15 6.17.0-22-generic #22-Ubuntu SMP PREEMPT_DYNAMIC Fri Mar 13 12:04:44 UTC 2026 x86_64 GNU/Linux",
+  "base_source_sha256": {
+    "source/georef/core/coordinate.d": "f37f7c82575e2f285816ddc00f8e2701080e46c261a10b6257c46cc2a5b712c2",
+    "source/georef/core/geometry.d": "67b9f2c813874c768947e3611d2ff52b40cd6700089221c6096d73a30fc8a7e8",
+    "source/georef/core/space.d": "9a0c22ad3f5d7d1bef463cb76009620f218e7af530e01e8590f0df69cf4d18cf",
+    "source/georef/core/transform.d": "b6662a16a965092cd81d10e07cee87c8d9a0febcc6987159c4b23f3f0cd29ebe",
+    "source/georef/package.d": "fe967f86544d1bb22bf9290d165aadb761cbabf730c8f8d907ea988d5226b039",
+    "source/georef/runtime/coordinate.d": "3032b5b4d9120ceea67c6a9b12d337cd6fb1f289a7803cb752acba3f5930eece",
+    "source/georef/runtime/graph.d": "14c893913b7a6a89029650cc31345ad7de9d8ce97a2ce1dd1e82e78e2b3d1a90",
+    "source/georef/runtime/model.d": "38be7af606c755bcfca98d6ae48f247aef54e53b58668fb6558db5b3de4d424b",
+    "source/georef/runtime/result.d": "73a927cddd244d78b3b3d0663a0b003e1d24490bd1722d68b9edd97807bc60b7",
+    "source/georef/runtime/space.d": "cc785b6289a05562362da5cfaaac83072cc7e432296c2aac805c66ffcb365feb",
+    "source/georef/runtime/transform.d": "540d24bc654f6bf39031af1f0e6f0256a2ab2a5a2b424e080c0ddccebf6a818f"
+  },
+  "head_source_sha256": {
+    "source/georef/core/coordinate.d": "f37f7c82575e2f285816ddc00f8e2701080e46c261a10b6257c46cc2a5b712c2",
+    "source/georef/core/geometry.d": "9d1d55e418eb9f69a78134ba0132a06f596c0d02a1585dd97e9af073c61a0ed6",
+    "source/georef/core/space.d": "9a0c22ad3f5d7d1bef463cb76009620f218e7af530e01e8590f0df69cf4d18cf",
+    "source/georef/core/transform.d": "923961408356ae50770e0b9bb6484ebe0b181f45c0d102890103c160f7192c53",
+    "source/georef/package.d": "fe967f86544d1bb22bf9290d165aadb761cbabf730c8f8d907ea988d5226b039",
+    "source/georef/runtime/coordinate.d": "3032b5b4d9120ceea67c6a9b12d337cd6fb1f289a7803cb752acba3f5930eece",
+    "source/georef/runtime/graph.d": "14c893913b7a6a89029650cc31345ad7de9d8ce97a2ce1dd1e82e78e2b3d1a90",
+    "source/georef/runtime/model.d": "38be7af606c755bcfca98d6ae48f247aef54e53b58668fb6558db5b3de4d424b",
+    "source/georef/runtime/result.d": "73a927cddd244d78b3b3d0663a0b003e1d24490bd1722d68b9edd97807bc60b7",
+    "source/georef/runtime/space.d": "cc785b6289a05562362da5cfaaac83072cc7e432296c2aac805c66ffcb365feb",
+    "source/georef/runtime/transform.d": "d87e1099d27cd834dde075a6e9fb25ecf80f7cccd676d48396d64dfcb2ce3456"
+  }
+}

@@ -1,0 +1,21 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "run", "--root=examples/runtime-graph", "--compiler=/home/alexander/.local/bin/ldc-1.42.0", "--force", "--verbose"]
+Note: Failed to determine version of package georef-d-example-runtime-graph at .. Assuming ~master.
+  Version selection for dependency georef-d (georef-d) of georef-d-example-runtime-graph is missing.
+  Adding local georef-d in /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+  Found dependency georef-d @../..
+Generating using build
+Configuring dependent georef-d-example-runtime-graph, deps:"georef-d"
+  Configuring dependent georef-d, deps:
+    Starting Performing "debug" build using /home/alexander/.local/bin/ldc-1.42.0 for x86_64.
+    Building georef-d 0.1.0: building configuration [library]
+/home/alexander/.local/bin/ldc-1.42.0 -d-debug -g -w -d-version=Have_georef_d -Isource/ source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -lib -oq -cleanup-obj -of/home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-btx3vklcyJw2I75SgUEOBA/libgeoref-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-btx3vklcyJw2I75SgUEOBA/libgeoref-d.a to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+    Building georef-d-example-runtime-graph ~master: building configuration [application]
+/home/alexander/.local/bin/ldc-1.42.0 -d-debug -g -w -d-version=Have_georef_d_example_runtime_graph -d-version=Have_georef_d -Iexamples/runtime-graph/source/ -Isource/ examples/runtime-graph/source/app.d -c -of/home/alexander/.dub/cache/georef-d-example-runtime-graph/~master/build/application-debug-sLZjF6BkyG2G90UykDvJ-w/georef-d-example-runtime-graph.o -vcolumns
+     Linking georef-d-example-runtime-graph
+/home/alexander/.local/bin/ldc-1.42.0 -of/home/alexander/.dub/cache/georef-d-example-runtime-graph/~master/build/application-debug-sLZjF6BkyG2G90UykDvJ-w/georef-d-example-runtime-graph /home/alexander/.dub/cache/georef-d-example-runtime-graph/~master/build/application-debug-sLZjF6BkyG2G90UykDvJ-w/georef-d-example-runtime-graph.o ../../../.dub/cache/georef-d/0.1.0/build/library-debug-btx3vklcyJw2I75SgUEOBA/libgeoref-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/georef-d-example-runtime-graph/~master/build/application-debug-sLZjF6BkyG2G90UykDvJ-w/georef-d-example-runtime-graph to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/examples/runtime-graph
+     Running examples/runtime-graph/georef-d-example-runtime-graph 
+
+exit_code: 0

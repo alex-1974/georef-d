@@ -1,0 +1,9 @@
+cwd: /tmp/georef-compiler-independent-review
+command: ["/tmp/georef-compiler-independent-review/bin/ldc-1.43.0-head-optimized-Affine-Ctfe-Dynamic-Markers-Pipeline"]
+PASS affine: 64 independent 2D oracles x float/double/real, identities/zero
+PASS CTFE: fixed non-diagonal matrix, offset and forward values
+PASS dynamic inverse: 64 independent oracles + pivot + 7 failures; max scaled error=3.55271e-15 tolerance=1e-12
+PASS markers: positive, qualified, wrong kind, missing and incomplete metadata
+PASS pipeline: affine @safe/pure/nothrow/@nogc; allocating and throwing steps; negative attributes/spaces
+
+exit_code: 0
