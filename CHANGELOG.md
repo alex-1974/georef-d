@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Initialize affine-composition accumulators to zero, preserving finite float
+  and double matrix products at runtime and compile time; zero-initialize
+  dynamic inverse matrices and offsets before elimination/accumulation.
+- Make vector/bounds predicates return false for unrelated coordinate types,
+  and infer pipeline attributes from the supplied transformation steps.
+- Execute the existing consumer/contracts with six explicitly selected DMD/LDC
+  versions and fixed DUB; correct stale fixture type/CTFE expressions.
+
 ## 0.1.0 - unreleased
 
 First framework release candidate.

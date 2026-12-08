@@ -5,3 +5,18 @@ examples/*/georef-d-example-*
 tests/consumer/georef-d-consumer-smoke
 docs.json
 docs
+
+# Local compiler/build products and rerunnable evidence
+.workspace/
+.dub/
+__pycache__/
+evidence/compiler-matrix/local/
+*-test-library
+libgeoref-d.a
+tests/*-test-library
+tests/georef-d-tests
+
+# Source verification documentation alongside generated DDox output
+!/docs/
+/docs/*
+!/docs/compiler-matrix-adoption.md

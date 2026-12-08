@@ -1,0 +1,21 @@
+cwd: /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "run", "--root=examples/static-space", "--compiler=/home/alexander/.local/bin/dmd-2.113.0", "--force", "--verbose"]
+Note: Failed to determine version of package georef-d-example-static-space at .. Assuming ~master.
+  Version selection for dependency georef-d (georef-d) of georef-d-example-static-space is missing.
+  Adding local georef-d in /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+  Found dependency georef-d @../..
+Generating using build
+Configuring dependent georef-d-example-static-space, deps:"georef-d"
+  Configuring dependent georef-d, deps:
+    Starting Performing "debug" build using /home/alexander/.local/bin/dmd-2.113.0 for x86_64.
+    Building georef-d 0.1.0: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -debug -g -w -version=Have_georef_d -Isource/ source/georef/core/coordinate.d source/georef/core/geometry.d source/georef/core/space.d source/georef/core/transform.d source/georef/package.d source/georef/runtime/coordinate.d source/georef/runtime/graph.d source/georef/runtime/model.d source/georef/runtime/result.d source/georef/runtime/space.d source/georef/runtime/transform.d -lib -of/home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-vRySmnkemMPL23fPPE3bdA/libgeoref-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/georef-d/0.1.0/build/library-debug-vRySmnkemMPL23fPPE3bdA/libgeoref-d.a to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers
+    Building georef-d-example-static-space ~master: building configuration [application]
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -debug -g -w -version=Have_georef_d_example_static_space -version=Have_georef_d -Iexamples/static-space/source/ -Isource/ examples/static-space/source/app.d -c -of/home/alexander/.dub/cache/georef-d-example-static-space/~master/build/application-debug-QAV43arjV4Gle1HSoTTQvg/georef-d-example-static-space.o -vcolumns
+     Linking georef-d-example-static-space
+[cwd=/home/alexander/Dokumente/ChatGPT/georef-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -of/home/alexander/.dub/cache/georef-d-example-static-space/~master/build/application-debug-QAV43arjV4Gle1HSoTTQvg/georef-d-example-static-space /home/alexander/.dub/cache/georef-d-example-static-space/~master/build/application-debug-QAV43arjV4Gle1HSoTTQvg/georef-d-example-static-space.o ../../../.dub/cache/georef-d/0.1.0/build/library-debug-vRySmnkemMPL23fPPE3bdA/libgeoref-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/georef-d-example-static-space/~master/build/application-debug-QAV43arjV4Gle1HSoTTQvg/georef-d-example-static-space to /home/alexander/Dokumente/ChatGPT/georef-controlled-compilers/examples/static-space
+     Running examples/static-space/georef-d-example-static-space 
+
+exit_code: 0

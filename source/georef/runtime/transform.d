@@ -95,6 +95,7 @@ struct DynamicAffineTransform
         if (!isValid) return false;
         double[] a = matrix.dup;
         double[] inv = new double[](dimension * dimension);
+        inv[] = 0;
         foreach (i; 0 .. dimension) inv[i * dimension + i] = 1;
         foreach (column; 0 .. dimension)
         {
@@ -134,6 +135,7 @@ struct DynamicAffineTransform
         inverse.dimension = dimension;
         inverse.matrix = inv;
         inverse.offset.length = dimension;
+        inverse.offset[] = 0;
         inverse.cost = cost;
         inverse.uncertainty = uncertainty;
         foreach (row; 0 .. dimension)

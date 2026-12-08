@@ -98,8 +98,8 @@ if (isTransform!First && isTransform!Second
     First first;
     Second second;
 
+    /// Apply both steps. Attributes are inferred from the concrete operations.
     auto forward(Value)(Value value) const
-        @nogc
     {
         return second.forward(first.forward(value));
     }
@@ -206,9 +206,12 @@ auto composeAffine(Source, Middle, Target, T, size_t Dimension)(
     foreach (row; 0 .. Dimension)
     {
         foreach (column; 0 .. Dimension)
+        {
+            result.matrix[row][column] = 0;
             foreach (inner; 0 .. Dimension)
                 result.matrix[row][column] += second.matrix[row][inner]
                     * first.matrix[inner][column];
+        }
         result.offset[row] = second.offset[row];
         foreach (inner; 0 .. Dimension)
             result.offset[row] += second.matrix[row][inner] * first.offset[inner];
